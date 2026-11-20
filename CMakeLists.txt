@@ -8,11 +8,11 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Automatically find all .c files
 file(GLOB_RECURSE SOURCES src/*.c)
 
-target_compile_options(hid_lab PRIVATE
-    -Wall
-    -Wextra
-    -Werror
-)
+# target_compile_options(ft_malcolm PRIVATE
+#     -Wall
+#     -Wextra
+#     -Werror
+# )
 
 # Add executable
 add_executable(ft_malcolm ${SOURCES})
