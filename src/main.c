@@ -1,17 +1,6 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <stddef.h>
-#include <netinet/in.h>
-#include <net/if.h>
-#include <linux/if_packet.h>
-#include <linux/if_ether.h>
-#include <sys/socket.h>
-#include <string.h>
-#include <errno.h>
 #include "network.h"
 
-void	raw_socket()
+static void	raw_socket(void)
 {
 	int				sockfd;
 	unsigned int	if_index = 0;
@@ -25,7 +14,7 @@ void	raw_socket()
 		exit(1);
 	}
 
-	struct sockaddr_ll	addr = {
+	struct sockaddr_ll addr = {
 		.sll_family = AF_PACKET,
 		.sll_protocol = htons(ETH_P_ARP),
 		.sll_ifindex = if_index
