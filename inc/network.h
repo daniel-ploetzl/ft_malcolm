@@ -24,15 +24,15 @@ uint16_t	ethertype;
 } t_eth;
 
 typedef struct __attribute__((packed)) s_arp_body {
-uint16_t	hw_type;
-uint16_t	proto_type;
-uint8_t		hw_addr_len;
-uint8_t		proto_addr_len;
-uint16_t	opcode;
-uint8_t		mac_sender[6];
-uint32_t	ip_sender;
-uint8_t		mac_target[6];
-uint32_t	ip_target;
+uint16_t	htype;
+uint16_t	ptype;
+uint8_t		hlen;
+uint8_t		plen;
+uint16_t	oper;
+uint8_t		sha[6];
+uint32_t	spa;
+uint8_t		tha[6];
+uint32_t	tpa;
 } t_arp;
 
 // 0 gaps between both structs so they read as a contiguous 42-byte block
