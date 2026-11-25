@@ -1,8 +1,7 @@
-
 NAME	= ft_malcolm
 
 CC		= cc
-CFLAGS	= -Werror -Wall -Wextra
+CFLAGS	= -Werror -Wall -Wextra -pedantic
 
 SRC_DIR	=	src/
 OBJ_DIR	=	obj/
@@ -10,6 +9,7 @@ INC		=	-I ./inc
 HEADER 	=	inc/network.h
 
 SRC		=	main.c \
+			parser.c \
 
 SRCS	=	$(addprefix $(SRC_DIR), $(SRC))
 OBJS	=	$(patsubst $(SRC_DIR)%, $(OBJ_DIR)%, $(SRCS:.c=.o))
