@@ -16,7 +16,7 @@ static int parser(char *av1, char *av2, char *av3, char *av4)
 	uint32_t	spa;
 	uint32_t	tpa;
 
-	if (parse_ip(av1, &spa) != 1)
+	if (parse_ip(av1, &spa) != 0)
 	{
 		fprintf(stderr, "source ip (av[1]) invalid: %s", av1);
 		return -1;
@@ -26,7 +26,7 @@ static int parser(char *av1, char *av2, char *av3, char *av4)
 		fprintf(stderr, "source mac (av[2]) invalid: %s", av2);
 		return -1;
 	}
-	if (parse_ip(av3, &tpa) != 1)
+	if (parse_ip(av3, &tpa) != 0)
 	{
 		fprintf(stderr, "target ip (av[3]) invalid: %s", av3);
 		return -1;

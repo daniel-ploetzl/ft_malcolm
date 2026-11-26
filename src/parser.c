@@ -54,7 +54,7 @@ int parse_mac(const char *str, uint8_t *mac)
 
 int parse_ip(const char *str, uint32_t *ip)
 {
-	if (!str)
+	if (!str || ip == NULL)
 		return -1;
 
 	int result;
@@ -62,9 +62,6 @@ int parse_ip(const char *str, uint32_t *ip)
 	result = inet_pton(AF_INET, str, ip);
 
 	if (result != 1)
-	{
-		fprintf(stderr, "ip is invalid: %s\n", str);
 		return -1;
-	}
-	return 1;
+	return 0;
 }
