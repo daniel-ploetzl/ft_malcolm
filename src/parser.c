@@ -52,21 +52,19 @@ int parse_mac(const char *str, uint8_t *mac)
 	return 0;
 }
 
-int parse_ip(const char *av1, const char *av3, uint32_t *src_ip, uint32_t *target_ip)
+int parse_ip(const char *str, uint32_t *ip)
 {
-	if (!av1 || !av3)
+	if (!str)
 		return -1;
 
-	if (inet_pton(AF_INET, av1, src_ip) != 1)
-	{
-		fprintf(stderr, "inet_pton for spa failed: %d\n", errno);
-		return -1;
-	}
+	int result;
 
-	if (inet_pton(AF_INET, av3, target_ip) != 1)
+	result = inet_pton(AF_INET, str, ip);
+
+	if (result != 1)
 	{
-		fprintf(stderr, "inet_pton for tpa failed: %d\n", errno);
+		fprintf(stderr, "ip is invalid: %s\n", str);
 		return -1;
 	}
-	return 0;
+	return 1;
 }

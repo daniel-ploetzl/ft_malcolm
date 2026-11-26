@@ -43,7 +43,7 @@ typedef struct __attribute__((packed)) {
 } t_arp_frame;
 
 /* ---- parser.c ---- */
-int parse_ip(const char *av1, const char *av3, uint32_t *src_ip, uint32_t *target_ip);
+int parse_ip(const char *str, uint32_t *ip);
 int parse_mac(const char *str, uint8_t *mac);
 
 
