@@ -1,3 +1,6 @@
+#include <arpa/inet.h>
+#include <stddef.h>
+#include <stdint.h>
 #include "network.h"
 
 static int hex_value(char c)
@@ -60,7 +63,6 @@ int parse_ip(const char *str, uint32_t *ip)
 	int result;
 
 	result = inet_pton(AF_INET, str, ip);
-
 	if (result != 1)
 		return -1;
 	return 0;

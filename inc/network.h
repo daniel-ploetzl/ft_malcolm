@@ -2,22 +2,11 @@
 #define NETWORK_H
 
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <stddef.h>
-#include <netinet/in.h>
-#include <net/if.h>
-#include <arpa/inet.h>
-#include <linux/if_packet.h>
-#include <linux/if_ether.h>
-#include <sys/socket.h>
-#include <string.h>
-#include <errno.h>
 
-// no alignment optimisation: 0 gaps between
-// struct members so sizeof(struct) == sum of its width fields
-// -> memory layout exactly mirrors wire layout
+/*	no alignment optimisation: 0 gaps between
+*	struct members so sizeof(struct) == sum of its width fields
+*	-> memory layout exactly mirrors wire layout
+*/
 typedef struct __attribute__((packed)) s_ethernet_headers {
 uint8_t		mac_dst[6];
 uint8_t		mac_src[6];
@@ -45,6 +34,5 @@ typedef struct __attribute__((packed)) {
 /* ---- parser.c ---- */
 int parse_ip(const char *str, uint32_t *ip);
 int parse_mac(const char *str, uint8_t *mac);
-
 
 #endif
