@@ -19,7 +19,7 @@ MAKEFLAGS	+= --jobs
 all: $(NAME)
 
 $(NAME) : $(OBJS)
-	@$(CC) $(CFLAGS) -o $(NAME) $(OBJS) -lreadline $(INC)
+	@$(CC) $(CFLAGS) -o $(NAME) $(OBJS) $(INC)
 
 $(OBJ_DIR)%.o: $(SRC_DIR)%.c $(HEADER) Makefile | $(OBJ_DIR)
 	@mkdir -p $(@D)
