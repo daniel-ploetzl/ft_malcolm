@@ -10,6 +10,7 @@ HEADER 	=	inc/network.h
 
 SRC		=	main.c \
 			parser.c \
+			spoofer.c \
 
 SRCS	=	$(addprefix $(SRC_DIR), $(SRC))
 OBJS	=	$(patsubst $(SRC_DIR)%, $(OBJ_DIR)%, $(SRCS:.c=.o))
